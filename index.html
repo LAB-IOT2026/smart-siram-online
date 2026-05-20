@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>SMART SIRAM ONLINE</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+<style>
+
+body{
+  background:#111;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding-top:50px;
+}
+
+button{
+  width:180px;
+  height:60px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  font-size:20px;
+  color:white;
+}
+
+.on{
+  background:green;
+}
+
+.off{
+  background:red;
+}
+
+.auto{
+  background:orange;
+}
+
+.manual{
+  background:blue;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>SMART SIRAM ONLINE</h1>
+
+<button class="on" onclick="sendData('ON')">
+ON
+</button>
+
+<button class="off" onclick="sendData('OFF')">
+OFF
+</button>
+
+<br>
+
+<button class="auto" onclick="sendData('AUTO')">
+AUTO
+</button>
+
+<button class="manual" onclick="sendData('MANUAL')">
+MANUAL
+</button>
+
+<script>
+
+const client = mqtt.connect(
+'wss://broker.hivemq.com:8884/mqtt'
+);
+
+client.on('connect', function () {
+
+  console.log("MQTT Connected");
+
+});
+
+function sendData(data){
+
+  client.publish(
+    'SMART CONTROL',
+    data
+  );
+
+  alert(data + " terkirim");
+}
+
+</script>
+
+</body>
+
+</html>
